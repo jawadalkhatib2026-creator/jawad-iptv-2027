@@ -34,9 +34,9 @@ jobs:
           curl -fsSL -o hls.min.js https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js
           sed -i 's#https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js#hls.min.js#' index.html
       - name: Build
-        run: gradle -p "$PROJECT" assembleDebug --no-daemon
+        run: gradle -p "$PROJECT" assembleRelease --no-daemon
       - uses: actions/upload-artifact@v4
         with:
-          name: JAW-IPTV-VIP-apk
-          path: ${{ env.PROJECT }}/app/build/outputs/apk/debug/app-debug.apk
+          name: JAW-IPTV-VIP-release-apk
+          path: ${{ env.PROJECT }}/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
